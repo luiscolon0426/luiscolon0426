@@ -20,5 +20,14 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A .
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          else
+            diff_status=$?
+            if [ "$diff_status" -ne 1 ]; then
+              exit "$diff_status"
+            fi
+          fi
           git commit -m "generated"
           git push
